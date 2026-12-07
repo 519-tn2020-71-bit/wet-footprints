@@ -396,6 +396,8 @@ async function judge0(j){
   const n={id:j.id,ch:G.ch,who:NAMES[j.who],line:j.line,intent:j.intent[0][j.intent[1]],intent0:j.intent[0][i0],cue:(j.cue?j.cue[0]:CUES)[j.cue?j.cue[1]:0],res:i0===j.intent[1]&&(s0==null||s0===j.sum[1])?"맞음":"고침"};
   if(j.hold){const h=await choose(j.hold.q,j.hold.opts,{tag:"믿을 만한가",ans:0});n.hold=j.hold.opts[h];n.res="보류";n.holdId=j.hold.id}
   const i=G.notes.findIndex(x=>x.id===j.id);if(i>=0)G.notes[i]=n;else G.notes.push(n);save();
+  /* 축제 사이트(AI WINTER FESTA) 안의 창으로 열렸으면 듣기 판정 하나를 끝낼 때마다 알린다 → 도장 */
+  try{if(window.parent!==window)window.parent.postMessage({from:"wet-footprints",ev:"judge",n:G.notes.length},"*")}catch(e){}
   if(j.why)await ME(j.why)}
 /* 보류했던 판정을 확인한다: 처음 판정 → 고친 판정 → 까닭 */
 async function settle(holdId,q,opts,ans,why){const ns=G.notes.filter(n=>n.holdId===holdId);if(!ns.length)return;
